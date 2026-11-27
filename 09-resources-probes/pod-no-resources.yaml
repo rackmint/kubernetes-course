@@ -1,0 +1,10 @@
+# Declares no requests or limits. In a namespace with a CPU/memory ResourceQuota (and no LimitRange), this is REJECTED at creation.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-resources
+  namespace: demo
+spec:
+  containers:
+    - name: web
+      image: nginx:1.25

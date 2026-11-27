@@ -1,0 +1,15 @@
+# Supplies defaults for containers that don't set their own, so quota-covered namespaces don't reject them.
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: container-defaults
+  namespace: demo
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 100m
+        memory: 64Mi
+      default:
+        cpu: 250m
+        memory: 128Mi

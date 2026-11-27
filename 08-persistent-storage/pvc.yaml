@@ -1,0 +1,11 @@
+# A REQUEST for storage: "1 GiB that one node can read and write". A StorageClass creates the PersistentVolume on demand.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

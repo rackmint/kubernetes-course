@@ -1,0 +1,13 @@
+# The four top-level fields every object has: apiVersion, kind, metadata, spec (Kubernetes adds status).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  labels:
+    app: web
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.25
+      ports:
+        - containerPort: 80

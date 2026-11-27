@@ -1,0 +1,10 @@
+# Small, non-sensitive settings (limit 1 MiB). Values can be short strings or whole files. A ConfigMap belongs to a namespace.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+data:
+  LOG_LEVEL: info
+  API_URL: http://api.internal:8080
+  motd.txt: |
+    Welcome to the demo environment

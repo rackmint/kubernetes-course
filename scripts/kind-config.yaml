@@ -1,0 +1,18 @@
+# kind cluster for the course: ports mapped to your machine so NodePort (guide 06) and Ingress work without minikube's helpers.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        kind: InitConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "ingress-ready=true"
+    extraPortMappings:
+      - containerPort: 30080     # NodePort from 06-services/service-nodeport.yaml
+        hostPort: 30080
+      - containerPort: 80        # ingress controller
+        hostPort: 80
+      - containerPort: 443
+        hostPort: 443

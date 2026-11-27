@@ -1,0 +1,9 @@
+# NOT a Kubernetes object: the guide's YAML example, for practice reading maps and lists.
+app:
+  name: shop
+  enabled: true
+  labels:
+    tier: frontend
+  ports:
+    - 80
+    - 443

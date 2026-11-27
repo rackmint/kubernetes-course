@@ -1,0 +1,11 @@
+# Wrong indentation: "image" is shifted, so YAML either fails to parse or silently changes what belongs to what.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bad-indent
+spec:
+  containers:
+    - name: nginx
+        image: nginx:1.25
+      ports:
+        - containerPort: 80

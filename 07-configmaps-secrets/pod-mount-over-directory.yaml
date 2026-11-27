@@ -1,0 +1,18 @@
+# The trap: mounting a whole ConfigMap at a directory that already has files REPLACES the directory.
+# Here it hides everything in /etc/nginx (including nginx.conf), so nginx fails to start: CrashLoopBackOff / "file not found".
+# Compare with pod-config.yaml, which uses subPath.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+spec:
+  containers:
+    - name: web
+      image: nginx:1.25
+      volumeMounts:
+        - name: config
+          mountPath: /etc/nginx
+  volumes:
+    - name: config
+      configMap:
+        name: web-config

@@ -1,0 +1,29 @@
+# The same Deployment with an explicit rolling-update strategy: never remove an old Pod until a new one is ready.
+# (What "ready" means is decided by readiness probes: guide 09.)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels:
+    app: web
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1             # at most 1 extra Pod during the update (default 25%)
+      maxUnavailable: 0       # never go below the desired count (default 25%)
+  revisionHistoryLimit: 10    # old ReplicaSets kept for rollback (default 10)
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.25
+          ports:
+            - containerPort: 80

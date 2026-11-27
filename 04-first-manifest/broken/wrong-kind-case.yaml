@@ -1,0 +1,9 @@
+# kind is case-sensitive: "pod" is not "Pod".
+apiVersion: v1
+kind: pod
+metadata:
+  name: wrong-case
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.25

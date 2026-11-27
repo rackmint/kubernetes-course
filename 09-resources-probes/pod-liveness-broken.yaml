@@ -1,0 +1,17 @@
+# A liveness probe on a path that doesn't exist: nginx is healthy, but the probe keeps failing, so Kubernetes keeps restarting it.
+# (RESTARTS climbs; events say "Liveness probe failed: HTTP probe failed with statuscode: 404".)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: liveness-broken
+spec:
+  containers:
+    - name: web
+      image: nginx:1.25
+      livenessProbe:
+        httpGet:
+          path: /does-not-exist
+          port: 80
+        initialDelaySeconds: 3
+        periodSeconds: 3
+        failureThreshold: 2

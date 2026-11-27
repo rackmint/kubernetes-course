@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:                     # describes the Deployment itself
+  name: web
+  labels:
+    app: web
+spec:
+  replicas: 3
+  selector:                   # which Pods belong to this Deployment: must match the template's labels
+    matchLabels:
+      app: web
+  template:                   # a Pod manifest without a name
+    metadata:                 # describes the Pods it creates
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.25
+          ports:
+            - containerPort: 80

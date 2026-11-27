@@ -1,0 +1,23 @@
+# The same ConfigMap consumed both ways: one key as an environment variable, one key as a single file (subPath).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+spec:
+  containers:
+    - name: web
+      image: nginx:1.25
+      env:
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: web-config
+              key: LOG_LEVEL
+      volumeMounts:
+        - name: config
+          mountPath: /usr/share/nginx/html/motd.txt
+          subPath: motd.txt      # mounts ONE key as ONE file and leaves the rest of the directory alone
+  volumes:
+    - name: config
+      configMap:
+        name: web-config

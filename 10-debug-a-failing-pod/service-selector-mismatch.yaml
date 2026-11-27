@@ -1,0 +1,33 @@
+# A HEALTHY Deployment behind a Service whose selector doesn't match the Pods' labels: the Service has NO endpoints.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels:
+    app: web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.25
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wrong-selector
+spec:
+  selector:
+    app: webapp          # the Pods are labeled app=web
+  ports:
+    - port: 80
+      targetPort: 80

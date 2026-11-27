@@ -1,0 +1,11 @@
+# ClusterIP (the default type): a stable virtual IP, reachable only inside the cluster.
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector:
+    app: web             # picks the Pods that back the Service
+  ports:
+    - port: 80           # the Service's port
+      targetPort: 80     # the Pods' port: must match what the container listens on

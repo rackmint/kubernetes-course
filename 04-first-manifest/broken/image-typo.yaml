@@ -1,0 +1,9 @@
+# Valid manifest, wrong image name: it applies fine, then the Pod sits in ErrImagePull / ImagePullBackOff.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: image-typo
+spec:
+  containers:
+    - name: nginx
+      image: ngnix:1.25

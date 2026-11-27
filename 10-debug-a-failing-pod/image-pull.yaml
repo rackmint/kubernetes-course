@@ -1,0 +1,9 @@
+# ErrImagePull -> ImagePullBackOff: a typo in the image name (ngnix).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: image-typo
+spec:
+  containers:
+    - name: web
+      image: ngnix:1.25

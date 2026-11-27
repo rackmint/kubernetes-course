@@ -1,0 +1,20 @@
+# Several objects in one file, separated by a line containing ---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: demo-config
+data:
+  GREETING: hello
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: multi-demo
+spec:
+  containers:
+    - name: busybox
+      image: busybox:1.36
+      command: ["sh", "-c", "echo $GREETING from a Pod; sleep 3600"]
+      envFrom:
+        - configMapRef:
+            name: demo-config

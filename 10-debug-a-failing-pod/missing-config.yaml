@@ -1,0 +1,15 @@
+# CreateContainerConfigError: references a ConfigMap that doesn't exist.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: missing-config
+spec:
+  containers:
+    - name: web
+      image: nginx:1.25
+      env:
+        - name: SETTING
+          valueFrom:
+            configMapKeyRef:
+              name: this-configmap-does-not-exist
+              key: value

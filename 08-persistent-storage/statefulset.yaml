@@ -1,0 +1,46 @@
+# StatefulSet: stable identities (db-0, db-1), ordered start/update, and a SEPARATE PVC per replica.
+# It handles identity and storage, NOT data replication: keeping replicas consistent is the database's job.
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  labels:
+    app: db
+spec:
+  clusterIP: None            # headless: gives each Pod a stable DNS name
+  selector:
+    app: db
+  ports:
+    - port: 80
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: db
+spec:
+  serviceName: db
+  replicas: 2
+  selector:
+    matchLabels:
+      app: db
+  template:
+    metadata:
+      labels:
+        app: db
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.36
+          # writes this Pod's identity into its own volume the first time, then idles
+          command: ["sh", "-c", "[ -f /data/id ] || hostname > /data/id; sleep 36000"]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi

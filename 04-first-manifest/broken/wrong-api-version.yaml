@@ -1,0 +1,10 @@
+# Pods are v1, not apps/v1: "no matches for kind "Pod" in version "apps/v1"".
+# Find the right one: kubectl api-resources | grep -i pod    and    kubectl explain pod | head
+apiVersion: apps/v1
+kind: Pod
+metadata:
+  name: wrong-api
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.25

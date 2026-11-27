@@ -1,0 +1,12 @@
+# Pending: asks for far more CPU than any node has. Events: "0/1 nodes are available: Insufficient cpu".
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pending-demo
+spec:
+  containers:
+    - name: web
+      image: nginx:1.25
+      resources:
+        requests:
+          cpu: "100"

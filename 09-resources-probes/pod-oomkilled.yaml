@@ -1,0 +1,16 @@
+# Tries to allocate 150 MB with a 64 Mi memory limit: the container is OOMKilled and restarted.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: oomer
+spec:
+  containers:
+    - name: stress
+      image: polinux/stress
+      command: ["stress"]
+      args: ["--vm", "1", "--vm-bytes", "150M", "--vm-hang", "1"]
+      resources:
+        requests:
+          memory: 32Mi
+        limits:
+          memory: 64Mi

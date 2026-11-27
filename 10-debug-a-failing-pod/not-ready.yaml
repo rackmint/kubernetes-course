@@ -1,0 +1,16 @@
+# Running but READY 0/1: the readiness probe checks a path nginx doesn't serve.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: not-ready
+  labels:
+    app: not-ready
+spec:
+  containers:
+    - name: web
+      image: nginx:1.25
+      readinessProbe:
+        httpGet:
+          path: /health-check-that-does-not-exist
+          port: 80
+        periodSeconds: 3
