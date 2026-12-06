@@ -1,4 +1,4 @@
-# Kubernetes Course: Example Repository
+# Kubernetes Course:
 
 Hands-on examples for the **Kubernetes** course at **https://rackmint.com/learn/kubernetes/**.
 
@@ -31,7 +31,7 @@ including **deliberately broken ones**, so you can run and break things instead 
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-org>/kubernetes-course.git
+git clone https://github.com/rackmint/kubernetes-course.git
 cd kubernetes-course
 
 ./scripts/create-cluster.sh                       # kind (or: ./scripts/create-cluster.sh minikube)
